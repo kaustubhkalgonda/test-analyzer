@@ -1,0 +1,9 @@
+[2026-08-13T09:03:00Z] runner: starting run 3 build=24R352
+[2026-08-13T09:03:00Z] test_workout_start: PASS duration=4.19s
+[2026-08-13T09:03:00Z] test_workout_pause: PASS duration=1.74s
+[2026-08-13T09:03:00Z] test_heart_rate_sample: PASS duration=2.31s
+[2026-08-13T09:03:00Z] test_siri_answer_call: PASS duration=3.57s
+[2026-08-13T09:03:00Z] test_podcast_playback: PASS duration=5.44s
+[2026-08-13T09:03:00Z] test_notification_delivery: FAIL duration=0.96s
+[2026-08-13T09:03:00Z] test_notification_delivery: ERROR AssertionError: notification not received within 10s
+[2026-08-13T09:03:00Z] runner: run 3 complete

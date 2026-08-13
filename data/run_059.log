@@ -1,0 +1,11 @@
+[2026-08-13T09:59:00Z] runner: starting run 59 build=24R353
+[2026-08-13T09:59:00Z] test_workout_start: FAIL duration=31.0s
+[2026-08-13T09:59:00Z] test_workout_start: ERROR Timeout: operation did not complete within 30s
+[2026-08-13T09:59:00Z] test_workout_pause: PASS duration=17.3s
+[2026-08-13T09:59:00Z] test_heart_rate_sample: PASS duration=21.7s
+[2026-08-13T09:59:00Z] test_siri_answer_call: PASS duration=25.94s
+[2026-08-13T09:59:00Z] test_podcast_playback: FAIL duration=41.0s
+[2026-08-13T09:59:00Z] test_podcast_playback: ERROR Timeout: operation did not complete within 30s
+[2026-08-13T09:59:00Z] test_notification_delivery: PASS duration=13.53s
+[2026-08-13T09:59:00Z] thermalmonitord: pressure level=serious temp=44.0C
+[2026-08-13T09:59:00Z] runner: run 59 complete

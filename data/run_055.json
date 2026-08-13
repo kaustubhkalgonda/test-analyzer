@@ -1,0 +1,45 @@
+{
+  "run_id": 55,
+  "build": "24R353",
+  "device": "Watch7,20",
+  "started_at": "2026-08-13T09:55:00Z",
+  "peak_temp_c": 41.8,
+  "tests": [
+    {
+      "name": "test_workout_start",
+      "status": "pass",
+      "duration_s": 22.01,
+      "error": null
+    },
+    {
+      "name": "test_workout_pause",
+      "status": "pass",
+      "duration_s": 9.62,
+      "error": null
+    },
+    {
+      "name": "test_heart_rate_sample",
+      "status": "pass",
+      "duration_s": 13.69,
+      "error": null
+    },
+    {
+      "name": "test_siri_answer_call",
+      "status": "pass",
+      "duration_s": 17.78,
+      "error": null
+    },
+    {
+      "name": "test_podcast_playback",
+      "status": "fail",
+      "duration_s": 30.23,
+      "error": "Timeout: operation did not complete within 30s"
+    },
+    {
+      "name": "test_notification_delivery",
+      "status": "pass",
+      "duration_s": 6.42,
+      "error": null
+    }
+  ]
+}

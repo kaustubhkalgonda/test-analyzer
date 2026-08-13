@@ -1,0 +1,8 @@
+[2026-08-13T09:36:00Z] runner: starting run 36 build=24R353
+[2026-08-13T09:36:00Z] test_workout_start: PASS duration=5.25s
+[2026-08-13T09:36:00Z] test_workout_pause: PASS duration=2.51s
+[2026-08-13T09:36:00Z] test_heart_rate_sample: PASS duration=3.45s
+[2026-08-13T09:36:00Z] test_siri_answer_call: PASS duration=4.19s
+[2026-08-13T09:36:00Z] test_podcast_playback: PASS duration=7.05s
+[2026-08-13T09:36:00Z] test_notification_delivery: PASS duration=1.19s
+[2026-08-13T09:36:00Z] runner: run 36 complete

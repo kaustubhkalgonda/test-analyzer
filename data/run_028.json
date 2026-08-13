@@ -1,0 +1,45 @@
+{
+  "run_id": 28,
+  "build": "24R352",
+  "device": "Watch7,20",
+  "started_at": "2026-08-13T09:28:00Z",
+  "peak_temp_c": 30.8,
+  "tests": [
+    {
+      "name": "test_workout_start",
+      "status": "pass",
+      "duration_s": 3.87,
+      "error": null
+    },
+    {
+      "name": "test_workout_pause",
+      "status": "pass",
+      "duration_s": 1.78,
+      "error": null
+    },
+    {
+      "name": "test_heart_rate_sample",
+      "status": "pass",
+      "duration_s": 2.67,
+      "error": null
+    },
+    {
+      "name": "test_siri_answer_call",
+      "status": "pass",
+      "duration_s": 3.11,
+      "error": null
+    },
+    {
+      "name": "test_podcast_playback",
+      "status": "pass",
+      "duration_s": 5.42,
+      "error": null
+    },
+    {
+      "name": "test_notification_delivery",
+      "status": "fail",
+      "duration_s": 1.43,
+      "error": "AssertionError: notification not received within 10s"
+    }
+  ]
+}

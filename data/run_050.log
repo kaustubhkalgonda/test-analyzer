@@ -1,0 +1,9 @@
+[2026-08-13T09:50:00Z] runner: starting run 50 build=24R353
+[2026-08-13T09:50:00Z] test_workout_start: PASS duration=17.7s
+[2026-08-13T09:50:00Z] test_workout_pause: PASS duration=7.93s
+[2026-08-13T09:50:00Z] test_heart_rate_sample: PASS duration=11.22s
+[2026-08-13T09:50:00Z] test_siri_answer_call: PASS duration=14.08s
+[2026-08-13T09:50:00Z] test_podcast_playback: PASS duration=24.39s
+[2026-08-13T09:50:00Z] test_notification_delivery: PASS duration=5.47s
+[2026-08-13T09:50:00Z] thermalmonitord: pressure level=serious temp=39.6C
+[2026-08-13T09:50:00Z] runner: run 50 complete
