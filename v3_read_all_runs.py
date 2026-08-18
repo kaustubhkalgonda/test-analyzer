@@ -1,11 +1,10 @@
 """
-v2 — read all 60 runs, honest failure rate per test (glob, Counter)
+v3 - extract one metric per run → a time series.
 
-Run it:   python3 v2_read_all_runs.py
+Run it:   python3 v3_read_all_runs.py
 """
 
 import json
-from collections import Counter
 from pathlib import Path
 
 # ---------------------------------------------------------------
@@ -15,28 +14,15 @@ here = Path(__file__).parent
 data_dir = here / "data"
 all_files = sorted(data_dir.glob("run_*.json"))
 
-# ---------------------------------------------------------------
-# 2. Read the JSON out of each of those 60 files.
-# ---------------------------------------------------------------
-failed_counts = Counter()
-passed_counts = Counter()
-failed_runs = []
+duration_metric = {}
+
 for file in all_files:
     run = json.loads(file.read_text())
+    total_duration_for_run = 0
     for test in run["tests"]:
-        if test["status"] == "fail":
-            failed_counts[test["name"]] += 1
-            if test["name"]=="test_notification_delivery":
-                failed_runs.append(run["run_id"])
-        elif test["status"] == "pass":
-            passed_counts[test["name"]] += 1
+        total_duration_for_run = round(total_duration_for_run + test["duration_s"], 2)
 
-print(f"Failed test cases data: {failed_counts}")
-print(f"Passed test cases data: {passed_counts}")
-print(f"test_notification_delivery failed runs: {failed_runs}")
+    duration_metric[run["run_id"]] = total_duration_for_run
 
-for name, count in passed_counts.items():
-    failure_rate = failed_counts[name] / (failed_counts[name] + count)
-    print(f"{name}: {failure_rate * 100:.2f}%")
-
-
+for run_id, duration in duration_metric.items():
+    print(f"{run_id}: {duration}s")
