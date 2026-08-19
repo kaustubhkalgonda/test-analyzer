@@ -151,6 +151,12 @@ reshape it, count it, compare it, draw it.
 - [x] **v4** — baseline + outlier detection (implements Step 3) → `v4_baseline.py`
 - [x] **v5** — trend + transition point (implements Step 2) → `v5_transition.py`
 - [x] **v6** — plot + written report → `v6_plot.py`, `v6_plot.png`
+- [x] **v4 test coverage** — `v4_baseline.py` refactored into two importable
+  functions (`find_baseline_mad()`, `find_outlier()`), parameters passed
+  explicitly instead of relying on module-level globals; dead
+  `duration_metric`/`baseline_median`/`mad` globals removed. New
+  `test_v4_baseline.py` asserts baseline median (18.39), MAD (0.37), and the
+  full outlier run_id list (`[1, 33, 36...60]`).
 
 ### Two rules that matter more than syntax
 
@@ -183,7 +189,8 @@ test-analyzer/
 ├── v1_read_one_run.py     ← DONE
 ├── v2_read_all_runs.py    ← DONE
 ├── v3_read_all_runs.py    ← DONE
-├── v4_baseline.py         ← DONE
+├── v4_baseline.py         ← DONE — refactored into find_baseline_mad()/find_outlier(), no shared globals
+├── test_v4_baseline.py    ← DONE — pytest: baseline median, MAD, and outlier run_id list
 ├── v5_transition.py       ← DONE — find_transition() is importable + runnable as a script
 ├── test_v5_transition.py  ← DONE — pytest: asserts find_transition() == 36
 ├── v6_plot.py             ← DONE
@@ -226,6 +233,13 @@ Regenerate data anytime with `python3 make_data.py` (seeded — reproducible).
   asserting it returns 36 on the known data. `pytest` added as a proper
   optional `[test]` dependency in `pyproject.toml`, separate from the core
   `matplotlib`/`pandas` deps needed just to run the analysis.
+- **more pytest coverage** — `v4_baseline.py` refactored the same way as v5:
+  `find_baseline_mad()` and `find_outlier()` are now two separate importable
+  functions, with dependencies passed as explicit parameters instead of
+  through module-level globals (the dead `duration_metric`/`baseline_median`/
+  `mad` globals were removed too). `test_v4_baseline.py` asserts the baseline
+  median (18.39), MAD (0.37), and the full outlier run_id list
+  (`[1, 33, 36...60]`). 3/3 tests pass (`v4_baseline` × 2 + `v5_transition`).
 
 **This project is now genuinely complete and interview-ready** for the
 target role: full reasoning method (Part 1) + a working, tested, documented
@@ -245,16 +259,11 @@ was pointing at.
   duration values would be a different, useful view of the same data.
 - Unassisted `pandas` — the preview was guided; doing one exercise in
   `pandas` from a blank file, unassisted, would confirm it actually stuck.
-- More tests — only v5's transition point is tested; v4's baseline/MAD
-  values (18.39, 0.37) and the outlier-flagging logic (correctly flagging
-  1, 33, 36-60) are equally testable and currently unverified by pytest.
 - `logging` (Tier 8) — genuinely untouched; scripts still use raw `print`.
 
-**If continuing, the single highest-value next step is likely: add 2-3 more
-tests** (v4's baseline/MAD, and/or the outlier-flagging set) — this is the
-same pattern just learned, applied again, and meaningfully strengthens the
-"tested, not just printed" story for interviews. Everything else is lower
-priority and can be picked based on curiosity, same as before.
+**If continuing, pick any remaining gap by curiosity — none block the**
+**interview-readiness story**; v4 and v5 are now both tested, closing the
+strongest remaining gap in the "tested, not just printed" narrative.
 
 ---
 
