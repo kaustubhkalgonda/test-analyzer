@@ -7,6 +7,7 @@ Run it:   python3 v2_read_all_runs.py
 import json
 from collections import Counter
 from pathlib import Path
+from collections import defaultdict
 
 # ---------------------------------------------------------------
 # 1. Get a list of all 60 file paths
@@ -20,25 +21,23 @@ all_files = sorted(data_dir.glob("run_*.json"))
 # ---------------------------------------------------------------
 failed_counts = Counter()
 passed_counts = Counter()
-failed_runs = []
+failed_tests = defaultdict(list)
 for file in all_files:
     run = json.loads(file.read_text())
     for test in run["tests"]:
         if test["status"] == "fail":
+            # Record WHICH runs each test failed in, not just how many
+            # times — reveals whether failures cluster (a shared cause,
+            # e.g. thermal drift) or scatter randomly (independent flake).
+            # defaultdict(list) avoids a first-seen-name check per test.
+            failed_tests[test["name"]].append(run["run_id"])
             failed_counts[test["name"]] += 1
-            # Bonus check: record WHICH runs test_notification_delivery
-            # failed in, to see if the failures cluster (thermal cause)
-            # or scatter randomly (independent flake). Verified: they
-            # scatter with no pattern — consistent with a flaky test,
-            # not the thermal drift.
-            if test["name"]=="test_notification_delivery":
-                failed_runs.append(run["run_id"])
         elif test["status"] == "pass":
             passed_counts[test["name"]] += 1
 
 print(f"Failed test cases data: {failed_counts}")
 print(f"Passed test cases data: {passed_counts}")
-print(f"test_notification_delivery failed runs: {failed_runs}")
+print(f"Failed runs data: {failed_tests}")
 
 # ---------------------------------------------------------------
 # 3. Failure rate per test — looped over passed_counts (not
