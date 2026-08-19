@@ -134,7 +134,7 @@ reshape it, count it, compare it, draw it.
 | 1. Core | lists, dicts, `for`, `if`, functions, f-strings | ✅ done |
 | 2. Reshaping | comprehensions, `sorted(key=)`, slicing, `zip`, `enumerate` | 🟡 comprehensions done; `sorted(key=)`/slicing/`enumerate` not yet |
 | 3. Data in | `csv`, `json`, `pathlib`, `glob` | ✅ done |
-| 4. Summarize | `statistics`, `collections.Counter`, `defaultdict` | ✅ done (`statistics.median`, `Counter`); `defaultdict` not yet |
+| 4. Summarize | `statistics`, `collections.Counter`, `defaultdict` | ✅ done |
 | 5. Text | `re` — `search`, `findall`, groups | 🟡 `re.search` + capture groups done; `findall` not yet |
 | 6. Show | `matplotlib` — line plot, histogram | 🟡 line plot done, histogram ⬜️ |
 | 7. Then | `pandas` (only AFTER doing tiers 2–4 by hand) | 🟡 guided preview done (DataFrame, boolean masking, chaining) — not yet done unassisted |
@@ -146,7 +146,11 @@ reshape it, count it, compare it, draw it.
 
 - [x] **v1** — read one run, print pass/fail counts → `v1_read_one_run.py`
 - [x] **v2** — read all 60 runs, honest failure rate per test (`glob`, `Counter`)
-  → `v2_read_all_runs.py`
+  → `v2_read_all_runs.py` — now also tracks `{test_name: [failed run_ids]}`
+  via `defaultdict(list)`, replacing a hardcoded single-test special case.
+  Surfaced a new finding: `test_podcast_playback` and `test_workout_start`
+  failures cluster at the tail (runs 54-60, 58-59) — unlike
+  `test_notification_delivery`'s scattered flake pattern.
 - [x] **v3** — extract one metric per run → a time series → `v3_read_all_runs.py`
 - [x] **v4** — baseline + outlier detection (implements Step 3) → `v4_baseline.py`
 - [x] **v5** — trend + transition point (implements Step 2) → `v5_transition.py`
@@ -187,7 +191,7 @@ test-analyzer/
 ├── pyproject.toml         ← matplotlib/pandas deps + pytest as an optional [test] extra
 ├── make_data.py           ← generates 60 synthetic runs (JSON + logs)
 ├── v1_read_one_run.py     ← DONE
-├── v2_read_all_runs.py    ← DONE
+├── v2_read_all_runs.py    ← DONE — defaultdict(list) tracks failed run_ids per test
 ├── v3_read_all_runs.py    ← DONE
 ├── v4_baseline.py         ← DONE — refactored into find_baseline_mad()/find_outlier(), no shared globals
 ├── test_v4_baseline.py    ← DONE — pytest: baseline median, MAD, and outlier run_id list
@@ -240,6 +244,12 @@ Regenerate data anytime with `python3 make_data.py` (seeded — reproducible).
   `mad` globals were removed too). `test_v4_baseline.py` asserts the baseline
   median (18.39), MAD (0.37), and the full outlier run_id list
   (`[1, 33, 36...60]`). 3/3 tests pass (`v4_baseline` × 2 + `v5_transition`).
+- **`defaultdict`** — `v2_read_all_runs.py` now builds
+  `{test_name: [failed run_ids]}` for every test via `defaultdict(list)`,
+  replacing a hardcoded `if test["name"] == "test_notification_delivery"`
+  special case. Answered the question "how do I group results by a key I
+  haven't seen yet, without a first-seen check?" per PROGRESS.md's own
+  learning rule. Found a new signal in the process (see v2 entry above).
 
 **This project is now genuinely complete and interview-ready** for the
 target role: full reasoning method (Part 1) + a working, tested, documented
@@ -250,9 +260,6 @@ was pointing at.
 **Remaining gaps are all optional polish, not blockers:**
 - `sorted(key=)`, slicing, `enumerate` (Tier 2) — never came up because
   nothing in this data needed custom sort ordering or index-based access.
-- `defaultdict` (Tier 4) — `Counter` covered every counting need so far;
-  `defaultdict` would show up naturally if grouping non-count data (e.g.
-  "list of run_ids per test name" instead of "count per test name").
 - `re.findall` (Tier 5) — only `re.search` was needed (one match per file);
   `findall` matters when a pattern can match multiple times in one string.
 - Histogram (Tier 6) — only a line plot has been done; a histogram of
