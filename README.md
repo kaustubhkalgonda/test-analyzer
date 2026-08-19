@@ -19,6 +19,9 @@ through a full mini analysis pipeline, one script per stage:
 | `v4_baseline.py` | Compute a robust baseline (median) + spread (MAD) from a clean region, flag outlier runs |
 | `v5_transition.py` | Find the exact run where a *sustained* trend (not a one-off spike) begins |
 | `v6_plot.py` | Plot the trend with baseline/transition markers, save to `v6_plot.png` |
+| `extract_build_numbers.py` | `re`-based check: does a mid-project build change explain the drift? (No — ruled out) |
+| `v7_using_pandas.py` | Same baseline/MAD math as v4, rebuilt with `pandas` (DataFrame, boolean masking) |
+| `v8_lookup_run.py` | `argparse`-driven CLI: look up a single run by `--run N` instead of scanning all 60 |
 
 ## The three findings in the data
 
@@ -51,7 +54,7 @@ for the full written report and reasoning trail.
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-python3 -m pip install matplotlib
+python3 -m pip install matplotlib pandas
 python3 make_data.py        # regenerate data/ (optional, already included)
 python3 v6_plot.py          # runs the full pipeline, saves v6_plot.png
 ```
@@ -59,6 +62,17 @@ python3 v6_plot.py          # runs the full pipeline, saves v6_plot.png
 Each `vN_*.py` script is also runnable standalone and prints its own
 intermediate output — useful for seeing each stage of the analysis build up
 independently.
+
+## Testing
+
+`v5_transition.py` exposes `find_transition()` as a real, importable function
+(the file is both a runnable script and something a test can import), with a
+small `pytest` suite checking it against the known answer (run 36).
+
+```bash
+python3 -m pip install ".[test]"   # installs pytest alongside the core deps
+pytest -v
+```
 
 ## Why this exists
 
