@@ -135,7 +135,7 @@ reshape it, count it, compare it, draw it.
 | 2. Reshaping | comprehensions, `sorted(key=)`, slicing, `zip`, `enumerate` | ✅ done |
 | 3. Data in | `csv`, `json`, `pathlib`, `glob` | ✅ done |
 | 4. Summarize | `statistics`, `collections.Counter`, `defaultdict` | ✅ done |
-| 5. Text | `re` — `search`, `findall`, groups | 🟡 `re.search` + capture groups done; `findall` not yet |
+| 5. Text | `re` — `search`, `findall`, groups | ✅ done |
 | 6. Show | `matplotlib` — line plot, histogram | 🟡 line plot done, histogram ⬜️ |
 | 7. Then | `pandas` (only AFTER doing tiers 2–4 by hand) | 🟡 guided preview done (DataFrame, boolean masking, chaining) — not yet done unassisted |
 | 8. Craft | `pytest`, `argparse`, `logging`, venv, git | 🟡 venv, argparse, git, pytest all done; `logging` not yet |
@@ -157,6 +157,12 @@ reshape it, count it, compare it, draw it.
   alphabetically, `ranked[0:3]` slices the top 3, and
   `enumerate(top3, 1)` numbers them starting at 1 while unpacking each
   `(name, count)` tuple in the loop variable.
+- [x] **Tier 5** — `re.findall` → `extract_durations.py`: `re.search` only
+  ever returns the FIRST match in a string, but each `.log` file has one
+  `duration=` line per test — `re.findall(r"duration=(\d+\.\d+)s", log)`
+  returns every match as a list of strings, which are then `float()`-ed
+  and summed into a per-run total, cross-checked against v3's
+  JSON-derived total for run 1 (55.13s, matched).
 - [x] **v3** — extract one metric per run → a time series → `v3_read_all_runs.py`
 - [x] **v4** — baseline + outlier detection (implements Step 3) → `v4_baseline.py`
 - [x] **v5** — trend + transition point (implements Step 2) → `v5_transition.py`
@@ -206,6 +212,7 @@ test-analyzer/
 ├── v6_plot.py             ← DONE
 ├── v6_plot.png            ← generated output (baseline + transition marked)
 ├── extract_build_numbers.py ← DONE — re/regex exercise: build number per run from .log files
+├── extract_durations.py   ← DONE — re.findall exercise: every duration per run from .log files
 ├── v7_using_pandas.py     ← DONE — pandas preview: DataFrame + baseline/MAD, verified vs v4
 ├── v8_lookup_run.py       ← DONE — argparse exercise: --run N loads exactly one file
 ├── venv/                  ← local virtualenv (matplotlib + pandas installed here — gitignored)
@@ -262,6 +269,12 @@ Regenerate data anytime with `python3 make_data.py` (seeded — reproducible).
   ranks `(name, count)` tuples by count instead of name, `ranked[0:3]`
   slices the top 3, `enumerate(top3, 1)` numbers them from 1 while
   unpacking each tuple in the loop variable.
+- **`re.findall` (Tier 5)** — `extract_durations.py` answers "what's the
+  total duration per run, parsed straight from the raw log text instead
+  of the JSON?" `re.search` only ever returns the first match, but every
+  `.log` file has one `duration=` line per test, so `re.findall` is what's
+  needed to get all of them as a list, then `float()` + sum. Cross-checked
+  run 1's total (55.13s) by hand against the individual durations.
 
 **This project is now genuinely complete and interview-ready** for the
 target role: full reasoning method (Part 1) + a working, tested, documented
@@ -270,8 +283,6 @@ posting's "Python + analyze test data + generate meaningful reports" line
 was pointing at.
 
 **Remaining gaps are all optional polish, not blockers:**
-- `re.findall` (Tier 5) — only `re.search` was needed (one match per file);
-  `findall` matters when a pattern can match multiple times in one string.
 - Histogram (Tier 6) — only a line plot has been done; a histogram of
   duration values would be a different, useful view of the same data.
 - Unassisted `pandas` — the preview was guided; doing one exercise in
