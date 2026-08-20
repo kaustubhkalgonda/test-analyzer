@@ -11,7 +11,6 @@ Run it:   python3 v7_using_pandas.py
 import pandas as pd
 
 import json
-import statistics
 from pathlib import Path
 
 # ---------------------------------------------------------------

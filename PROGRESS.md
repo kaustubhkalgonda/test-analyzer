@@ -137,7 +137,7 @@ reshape it, count it, compare it, draw it.
 | 4. Summarize | `statistics`, `collections.Counter`, `defaultdict` | ✅ done |
 | 5. Text | `re` — `search`, `findall`, groups | ✅ done |
 | 6. Show | `matplotlib` — line plot, histogram | ✅ done |
-| 7. Then | `pandas` (only AFTER doing tiers 2–4 by hand) | 🟡 guided preview done (DataFrame, boolean masking, chaining) — not yet done unassisted |
+| 7. Then | `pandas` (only AFTER doing tiers 2–4 by hand) | ✅ done |
 | 8. Craft | `pytest`, `argparse`, `logging`, venv, git | 🟡 venv, argparse, git, pytest all done; `logging` not yet |
 
 **Do not start at pandas** — it hides exactly the operations that need intuition.
@@ -174,6 +174,15 @@ reshape it, count it, compare it, draw it.
   from a second angle: ~36 runs cluster tightly near baseline (~20s),
   with a long spread-out tail (40-160s) from the degrading runs 36-60 —
   no time axis needed to see the same pattern.
+- [x] **Tier 7 — unassisted pandas** — `v9_pandas_failure_rate.py` rebuilds
+  v2's manual failure-rate-per-test (Counter/defaultdict + loop) using
+  `groupby("test_name").size()` for totals and a `status == "fail"`
+  boolean mask + `groupby` for fails, dividing one Series by the other
+  instead of a manual loop. Caught a real gotcha unassisted: a test with
+  zero failures is ABSENT from the filtered group (not zero), so the
+  division produces `NaN` — fixed with `.fillna(0)`. Verified identical
+  rates to v2 (15%, 11.67%, 3.33%, rest 0%), written from a blank file
+  with no guided preview this time.
 - [x] **v4 test coverage** — `v4_baseline.py` refactored into two importable
   functions (`find_baseline_mad()`, `find_outlier()`), parameters passed
   explicitly instead of relying on module-level globals; dead
@@ -223,6 +232,7 @@ test-analyzer/
 ├── extract_durations.py   ← DONE — re.findall exercise: every duration per run from .log files
 ├── v7_using_pandas.py     ← DONE — pandas preview: DataFrame + baseline/MAD, verified vs v4
 ├── v8_lookup_run.py       ← DONE — argparse exercise: --run N loads exactly one file
+├── v9_pandas_failure_rate.py ← DONE — unassisted pandas: failure rate per test via groupby
 ├── venv/                  ← local virtualenv (matplotlib + pandas installed here — gitignored)
 └── data/                  ← 60 × run_NNN.json + 60 × run_NNN.log
 ```
@@ -288,6 +298,13 @@ Regenerate data anytime with `python3 make_data.py` (seeded — reproducible).
   stripped out shows ~36 runs tightly clustered near baseline (~20s) plus
   a long spread-out tail (40-160s) — the drift finding confirmed from a
   second angle, distinct from the line plot's "when" view.
+- **Unassisted `pandas` (Tier 7)** — `v9_pandas_failure_rate.py` rebuilds
+  v2's failure-rate-per-test logic with `groupby("test_name").size()` +
+  a `status == "fail"` boolean mask, dividing one Series by another
+  instead of a manual loop. Written from a blank file, no guided preview
+  — caught the `NaN`-vs-`0` gotcha (a zero-failure test is ABSENT from
+  the filtered group, not zero) and fixed it with `.fillna(0)`. Verified
+  identical rates to v2.
 
 **This project is now genuinely complete and interview-ready** for the
 target role: full reasoning method (Part 1) + a working, tested, documented
@@ -296,8 +313,6 @@ posting's "Python + analyze test data + generate meaningful reports" line
 was pointing at.
 
 **Remaining gaps are all optional polish, not blockers:**
-- Unassisted `pandas` — the preview was guided; doing one exercise in
-  `pandas` from a blank file, unassisted, would confirm it actually stuck.
 - `logging` (Tier 8) — genuinely untouched; scripts still use raw `print`.
 
 **If continuing, pick any remaining gap by curiosity — none block the**
