@@ -136,7 +136,7 @@ reshape it, count it, compare it, draw it.
 | 3. Data in | `csv`, `json`, `pathlib`, `glob` | ✅ done |
 | 4. Summarize | `statistics`, `collections.Counter`, `defaultdict` | ✅ done |
 | 5. Text | `re` — `search`, `findall`, groups | ✅ done |
-| 6. Show | `matplotlib` — line plot, histogram | 🟡 line plot done, histogram ⬜️ |
+| 6. Show | `matplotlib` — line plot, histogram | ✅ done |
 | 7. Then | `pandas` (only AFTER doing tiers 2–4 by hand) | 🟡 guided preview done (DataFrame, boolean masking, chaining) — not yet done unassisted |
 | 8. Craft | `pytest`, `argparse`, `logging`, venv, git | 🟡 venv, argparse, git, pytest all done; `logging` not yet |
 
@@ -167,6 +167,13 @@ reshape it, count it, compare it, draw it.
 - [x] **v4** — baseline + outlier detection (implements Step 3) → `v4_baseline.py`
 - [x] **v5** — trend + transition point (implements Step 2) → `v5_transition.py`
 - [x] **v6** — plot + written report → `v6_plot.py`, `v6_plot.png`
+- [x] **Tier 6** — histogram → `v6_plot.py` now also saves `v6_histogram.png`:
+  `plt.figure()` starts a fresh canvas (so it doesn't draw on top of the
+  line plot's axes), then `plt.hist(duration_list, bins=10)` buckets all
+  60 durations with time-order stripped out. Confirms the drift finding
+  from a second angle: ~36 runs cluster tightly near baseline (~20s),
+  with a long spread-out tail (40-160s) from the degrading runs 36-60 —
+  no time axis needed to see the same pattern.
 - [x] **v4 test coverage** — `v4_baseline.py` refactored into two importable
   functions (`find_baseline_mad()`, `find_outlier()`), parameters passed
   explicitly instead of relying on module-level globals; dead
@@ -211,6 +218,7 @@ test-analyzer/
 ├── test_v5_transition.py  ← DONE — pytest: asserts find_transition() == 36
 ├── v6_plot.py             ← DONE
 ├── v6_plot.png            ← generated output (baseline + transition marked)
+├── v6_histogram.png       ← generated output (duration distribution, all 60 runs)
 ├── extract_build_numbers.py ← DONE — re/regex exercise: build number per run from .log files
 ├── extract_durations.py   ← DONE — re.findall exercise: every duration per run from .log files
 ├── v7_using_pandas.py     ← DONE — pandas preview: DataFrame + baseline/MAD, verified vs v4
@@ -275,6 +283,11 @@ Regenerate data anytime with `python3 make_data.py` (seeded — reproducible).
   `.log` file has one `duration=` line per test, so `re.findall` is what's
   needed to get all of them as a list, then `float()` + sum. Cross-checked
   run 1's total (55.13s) by hand against the individual durations.
+- **Histogram (Tier 6)** — `v6_plot.py` now also saves `v6_histogram.png`
+  via `plt.figure()` + `plt.hist(duration_list, bins=10)`. Time-order
+  stripped out shows ~36 runs tightly clustered near baseline (~20s) plus
+  a long spread-out tail (40-160s) — the drift finding confirmed from a
+  second angle, distinct from the line plot's "when" view.
 
 **This project is now genuinely complete and interview-ready** for the
 target role: full reasoning method (Part 1) + a working, tested, documented
@@ -283,8 +296,6 @@ posting's "Python + analyze test data + generate meaningful reports" line
 was pointing at.
 
 **Remaining gaps are all optional polish, not blockers:**
-- Histogram (Tier 6) — only a line plot has been done; a histogram of
-  duration values would be a different, useful view of the same data.
 - Unassisted `pandas` — the preview was guided; doing one exercise in
   `pandas` from a blank file, unassisted, would confirm it actually stuck.
 - `logging` (Tier 8) — genuinely untouched; scripts still use raw `print`.

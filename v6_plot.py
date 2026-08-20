@@ -1,9 +1,10 @@
 """
 v6: plot + written report.
 
-Turns the numeric findings from v3-v5 into a visual: a line plot of
-duration per run, with the baseline and drift-transition point marked,
-saved as v6_plot.png.
+Turns the numeric findings from v3-v5 into two visuals: a line plot of
+duration per run with the baseline and drift-transition point marked
+(v6_plot.png), and a histogram of duration values with time-order
+stripped out (v6_histogram.png).
 
 Run it:   python3 v6_plot.py
 """
@@ -94,3 +95,21 @@ plt.axhline(y=baseline_median, color="green", linestyle="--", label="baseline")
 plt.axvline(x=transition_run, color="red", linestyle="--", label="drift begins")
 plt.legend()
 plt.savefig("v6_plot.png")
+
+# ---------------------------------------------------------------
+# 8. Histogram: a different view of the SAME durations, with time-order
+#    stripped out — shows how many runs landed in each duration "bucket"
+#    rather than which run happened when. plt.figure() starts a fresh
+#    blank canvas first, so this doesn't draw on top of the line plot's
+#    axes above (which has a totally different x-axis: run ID, not
+#    duration). Expect a tight cluster near baseline (runs 1-35, all
+#    close to 18-20s) plus a long spread-out tail (runs 36-60, each a
+#    little slower/hotter than the last, so they don't clump anywhere) —
+#    the same drift finding as the line plot, seen from another angle.
+# ---------------------------------------------------------------
+plt.figure()
+plt.hist(duration_list, bins=10)
+plt.xlabel("Total Duration (s)")
+plt.ylabel("Number of runs")
+plt.title("Distribution of Run Durations")
+plt.savefig("v6_histogram.png")
