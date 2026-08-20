@@ -132,7 +132,7 @@ reshape it, count it, compare it, draw it.
 | Tier | Learn | Status |
 |---|---|---|
 | 1. Core | lists, dicts, `for`, `if`, functions, f-strings | ✅ done |
-| 2. Reshaping | comprehensions, `sorted(key=)`, slicing, `zip`, `enumerate` | 🟡 comprehensions done; `sorted(key=)`/slicing/`enumerate` not yet |
+| 2. Reshaping | comprehensions, `sorted(key=)`, slicing, `zip`, `enumerate` | ✅ done |
 | 3. Data in | `csv`, `json`, `pathlib`, `glob` | ✅ done |
 | 4. Summarize | `statistics`, `collections.Counter`, `defaultdict` | ✅ done |
 | 5. Text | `re` — `search`, `findall`, groups | 🟡 `re.search` + capture groups done; `findall` not yet |
@@ -151,6 +151,12 @@ reshape it, count it, compare it, draw it.
   Surfaced a new finding: `test_podcast_playback` and `test_workout_start`
   failures cluster at the tail (runs 54-60, 58-59) — unlike
   `test_notification_delivery`'s scattered flake pattern.
+- [x] **Tier 2** — `sorted(key=)`, slicing, `enumerate` → added a "top 3
+  flakiest tests" block to `v2_read_all_runs.py`: `sorted(failed_counts.items(),
+  key=lambda x: x[1], reverse=True)` ranks tests by failure count instead of
+  alphabetically, `ranked[0:3]` slices the top 3, and
+  `enumerate(top3, 1)` numbers them starting at 1 while unpacking each
+  `(name, count)` tuple in the loop variable.
 - [x] **v3** — extract one metric per run → a time series → `v3_read_all_runs.py`
 - [x] **v4** — baseline + outlier detection (implements Step 3) → `v4_baseline.py`
 - [x] **v5** — trend + transition point (implements Step 2) → `v5_transition.py`
@@ -250,6 +256,12 @@ Regenerate data anytime with `python3 make_data.py` (seeded — reproducible).
   special case. Answered the question "how do I group results by a key I
   haven't seen yet, without a first-seen check?" per PROGRESS.md's own
   learning rule. Found a new signal in the process (see v2 entry above).
+- **`sorted(key=)`, slicing, `enumerate` (Tier 2)** — answered "which tests
+  are the flakiest, ranked worst to best, top 3 only?" in
+  `v2_read_all_runs.py`: `sorted(..., key=lambda x: x[1], reverse=True)`
+  ranks `(name, count)` tuples by count instead of name, `ranked[0:3]`
+  slices the top 3, `enumerate(top3, 1)` numbers them from 1 while
+  unpacking each tuple in the loop variable.
 
 **This project is now genuinely complete and interview-ready** for the
 target role: full reasoning method (Part 1) + a working, tested, documented
@@ -258,8 +270,6 @@ posting's "Python + analyze test data + generate meaningful reports" line
 was pointing at.
 
 **Remaining gaps are all optional polish, not blockers:**
-- `sorted(key=)`, slicing, `enumerate` (Tier 2) — never came up because
-  nothing in this data needed custom sort ordering or index-based access.
 - `re.findall` (Tier 5) — only `re.search` was needed (one match per file);
   `findall` matters when a pattern can match multiple times in one string.
 - Histogram (Tier 6) — only a line plot has been done; a histogram of

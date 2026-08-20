@@ -37,7 +37,6 @@ for file in all_files:
 
 print(f"Failed test cases data: {failed_counts}")
 print(f"Passed test cases data: {passed_counts}")
-print(f"Failed runs data: {failed_tests}")
 
 # ---------------------------------------------------------------
 # 3. Failure rate per test — looped over passed_counts (not
@@ -49,4 +48,24 @@ for name, count in passed_counts.items():
     failure_rate = failed_counts[name] / (failed_counts[name] + count)
     print(f"{name}: {failure_rate * 100:.2f}%")
 
+print()
+
+# ---------------------------------------------------------------
+# 4. Rank tests by failure count, worst first, and show the top 3.
+#    key=lambda x: x[1] sorts each (name, count) tuple by its count
+#    instead of the default alphabetical-by-name order; reverse=True
+#    puts the highest count first. Slicing ([0:3]) then takes just
+#    the top 3 off that ranked list, and enumerate(..., 1) numbers
+#    them starting at 1 instead of 0.
+# ---------------------------------------------------------------
+ranked = sorted(failed_counts.items(), reverse=True, key=lambda x: x[1])
+print("Printing run ids for test cases which have failed.")
+for name, count in ranked:
+    print(f"{name}: {count}")
+
+top3 = ranked[0:3]
+print()
+print("Top 3 flakiest tests:")
+for i, (name, count) in enumerate(top3, 1):
+    print(f"{i}. {name}: {count}")
 
