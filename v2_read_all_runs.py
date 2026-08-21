@@ -8,6 +8,10 @@ import json
 from collections import Counter
 from pathlib import Path
 from collections import defaultdict
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------
 # 1. Get a list of all 60 file paths
@@ -35,8 +39,8 @@ for file in all_files:
         elif test["status"] == "pass":
             passed_counts[test["name"]] += 1
 
-print(f"Failed test cases data: {failed_counts}")
-print(f"Passed test cases data: {passed_counts}")
+logger.info(f"Failed test cases data: {failed_counts}")
+logger.info(f"Passed test cases data: {passed_counts}")
 
 # ---------------------------------------------------------------
 # 3. Failure rate per test — looped over passed_counts (not
@@ -46,9 +50,9 @@ print(f"Passed test cases data: {passed_counts}")
 # ---------------------------------------------------------------
 for name, count in passed_counts.items():
     failure_rate = failed_counts[name] / (failed_counts[name] + count)
-    print(f"{name}: {failure_rate * 100:.2f}%")
+    logger.info(f"{name}: {failure_rate * 100:.2f}%")
 
-print()
+logger.info("")
 
 # ---------------------------------------------------------------
 # 4. Rank tests by failure count, worst first, and show the top 3.
@@ -59,13 +63,13 @@ print()
 #    them starting at 1 instead of 0.
 # ---------------------------------------------------------------
 ranked = sorted(failed_counts.items(), reverse=True, key=lambda x: x[1])
-print("Printing run ids for test cases which have failed.")
+logger.info("Printing run ids for test cases which have failed.")
 for name, count in ranked:
-    print(f"{name}: {count}")
+    logger.info(f"{name}: {count}")
 
 top3 = ranked[0:3]
-print()
-print("Top 3 flakiest tests:")
+logger.info("")
+logger.info("Top 3 flakiest tests:")
 for i, (name, count) in enumerate(top3, 1):
-    print(f"{i}. {name}: {count}")
+    logger.info(f"{i}. {name}: {count}")
 

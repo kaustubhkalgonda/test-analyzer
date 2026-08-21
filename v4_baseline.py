@@ -8,6 +8,10 @@ Run it:   python3 v4_baseline.py
 import json
 import statistics
 from pathlib import Path
+import logging
+
+logging.basicConfig(level=logging.INFO)  # do this once, near the top of a script
+logger = logging.getLogger(__name__)
 
 def find_baseline_mad():
     # ---------------------------------------------------------------
@@ -55,8 +59,7 @@ def find_baseline_mad():
         deviations.append(abs(round(duration_time - baseline_median, 2)))
 
     mad = statistics.median(deviations)
-
-    print(mad, baseline_median)
+    logger.debug(f"mad = {mad} and baseline median = {baseline_median}")
     return mad, baseline_median, duration_metric
 
 
@@ -72,10 +75,10 @@ def find_outlier(mad, baseline_median, duration_metric):
     for run_id, duration in duration_metric.items():
         deviation = abs(round(duration - baseline_median, 2))
         if deviation > (k * mad):
-            print(f"OUTLIER: run {run_id} — {duration}s (baseline {baseline_median}s, deviation {deviation}s)")
+            logger.warning(f"OUTLIER: run {run_id} — {duration}s (baseline {baseline_median}s, deviation {deviation}s)")
             outlier_runs.append(run_id)
     return outlier_runs
 
 if __name__ == "__main__":
     mad, baseline_median, duration_metric = find_baseline_mad()
-    print(find_outlier(mad, baseline_median, duration_metric))
+    logger.info(f"Outlier runs = {find_outlier(mad, baseline_median, duration_metric)}")

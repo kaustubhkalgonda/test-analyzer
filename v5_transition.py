@@ -11,6 +11,10 @@ Run it:   python3 v5_transition.py
 import json
 import statistics
 from pathlib import Path
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 def find_transition():
     # ---------------------------------------------------------------
@@ -54,7 +58,7 @@ def find_transition():
 
     mad = statistics.median(deviations)
 
-    print(mad, baseline_median)
+    logger.debug(f"mad = {mad} and baseline median = {baseline_median}")
 
     k = 3
 
@@ -82,9 +86,9 @@ def find_transition():
             still_outlier_streak = False
         if still_outlier_streak:
             transition_run = run_id
-    print(f"Drift begins at run {transition_run}")
+    logger.info(f"Drift begins at run {transition_run}")
     return transition_run
 
 if __name__ == "__main__":
-    print(find_transition())
+    find_transition()
 

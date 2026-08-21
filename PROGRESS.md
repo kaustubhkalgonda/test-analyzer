@@ -138,7 +138,7 @@ reshape it, count it, compare it, draw it.
 | 5. Text | `re` — `search`, `findall`, groups | ✅ done |
 | 6. Show | `matplotlib` — line plot, histogram | ✅ done |
 | 7. Then | `pandas` (only AFTER doing tiers 2–4 by hand) | ✅ done |
-| 8. Craft | `pytest`, `argparse`, `logging`, venv, git | 🟡 venv, argparse, git, pytest all done; `logging` not yet |
+| 8. Craft | `pytest`, `argparse`, `logging`, venv, git | ✅ done |
 
 **Do not start at pandas** — it hides exactly the operations that need intuition.
 
@@ -183,6 +183,20 @@ reshape it, count it, compare it, draw it.
   division produces `NaN` — fixed with `.fillna(0)`. Verified identical
   rates to v2 (15%, 11.67%, 3.33%, rest 0%), written from a blank file
   with no guided preview this time.
+- [x] **Tier 8 — `logging`** — replaced every `print` with `logging` calls in
+  `v4_baseline.py`, `v5_transition.py`, and `v2_read_all_runs.py`: each file
+  now does `logging.basicConfig(level=logging.INFO)` +
+  `logger = logging.getLogger(__name__)` once near the top, with levels
+  chosen by meaning — `logger.debug()` for internal values only useful while
+  developing (mad/baseline), `logger.warning()` for outlier runs worth
+  flagging, `logger.info()` for the main report output. Caught a real gotcha:
+  `logger.debug(mad, baseline_median)` looks like `print(mad, baseline_median)`
+  but isn't — logger methods treat extra positional args as `%s`-style
+  format arguments for the message string, not separate values to display,
+  and raise a `TypeError` at emit time if there's no placeholder for them.
+  Fixed by using an f-string for the whole message instead. Verified
+  identical output values to the old `print` version and all 3 pytest tests
+  still pass after the conversion.
 - [x] **v4 test coverage** — `v4_baseline.py` refactored into two importable
   functions (`find_baseline_mad()`, `find_outlier()`), parameters passed
   explicitly instead of relying on module-level globals; dead
@@ -312,12 +326,13 @@ Python pipeline (Part 2) + real version control — everything the job
 posting's "Python + analyze test data + generate meaningful reports" line
 was pointing at.
 
-**Remaining gaps are all optional polish, not blockers:**
-- `logging` (Tier 8) — genuinely untouched; scripts still use raw `print`.
+**All previously-identified gaps are now closed** — Tier 8 (`logging`) was
+the last one; `v4_baseline.py`, `v5_transition.py`, and
+`v2_read_all_runs.py` no longer use `print` anywhere.
 
-**If continuing, pick any remaining gap by curiosity — none block the**
-**interview-readiness story**; v4 and v5 are now both tested, closing the
-strongest remaining gap in the "tested, not just printed" narrative.
+**If continuing, there is no known remaining gap** — pick any area by
+curiosity (e.g. more pytest coverage on `v2`/`v9`, or extending `logging`
+to write to a file with `RotatingFileHandler` instead of just console).
 
 ---
 
